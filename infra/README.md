@@ -16,7 +16,7 @@ minikube start --cpus=4 --memory=8192
 
 ## Préparer les manifestes
 
-Les images sont référencées sous la forme `docker.io/DOCKERHUB_USER/...`.
+Les images sont référencées sous la forme `docker.io/aquobak/...`.
 Remplace le marqueur une fois pour toutes par ton identifiant Docker Hub :
 
 ```bash
