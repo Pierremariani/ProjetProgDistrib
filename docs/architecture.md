@@ -16,7 +16,7 @@ flowchart LR
 
 | Service | Technologie | Port conteneur | Appelé par | Appelle |
 |---|---|---:|---|---|
-| `frontend` | React 18, Vite, nginx (non root) | 8080 | Gateway | — (le navigateur appelle `/api/*`) |
+| `frontend` | React, Vite, nginx (non root) | 8080 | Gateway | — (le navigateur appelle `/api/*`) |
 | `scramble-service` | Python 3.12, FastAPI | 8001 | Gateway | — |
 | `solve-service` | Java 17, Spring Boot 3, Gradle | 8080 | Gateway | `stats-service`, `postgres` |
 | `stats-service` | Python 3.12, FastAPI | 8000 (gRPC : 50051) | `solve-service` | — |
@@ -53,10 +53,11 @@ même nom DNS fonctionne dans Docker Compose et dans Kubernetes.
 
 ## Règles de statistiques (WCA)
 
-- **ao5 / ao12** : on retire le meilleur et le pire temps, puis on fait la moyenne du reste.
+- **ao5 / ao12** : on retire les 5 % meilleurs et pires temps (1 de chaque
+  côté pour ao5 et ao12), puis on fait la moyenne du reste.
 - Un **+2** ajoute 2 000 ms au temps.
-- Un **DNF** compte comme le pire temps. S'il y a plus d'un DNF dans un ao5
-  (ou plus d'un DNF dans un ao12), la moyenne est DNF.
+- Un **DNF** compte comme le pire temps. S'il y a plus d'un DNF dans la
+  fenêtre, la moyenne est DNF.
 - Moins de 5 (ou 12) temps : la moyenne n'est pas calculée.
 
 ## Choix techniques
