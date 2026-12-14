@@ -1,0 +1,28 @@
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "ci"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "pip"
+    directory: "/apps/stats-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(stats)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/stats-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(stats)"
+    labels:
+      - "dependencies"
