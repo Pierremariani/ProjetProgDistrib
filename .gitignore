@@ -1,0 +1,10 @@
+.env
+.env.*
+
+
+*secret*.yaml
+*secret*.yml
+
+!*.example.yaml
+!*.example.yml
+!.env.example
