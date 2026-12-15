@@ -49,7 +49,5 @@ def test_rejects_negative_time():
 
 
 def test_rejects_unknown_penalty():
-    response = client.post(
-        "/stats", json={"solves": [{"time_ms": 1000, "penalty": "+4"}]}
-    )
+    response = client.post("/stats", json={"solves": [{"time_ms": 1000, "penalty": "+4"}]})
     assert response.status_code == 422
