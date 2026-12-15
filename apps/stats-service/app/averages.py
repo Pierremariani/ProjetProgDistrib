@@ -41,7 +41,7 @@ def _to_result(value: float) -> int:
     """Convertit un temps interne (float, inf) en valeur d'API (int ms ou DNF)."""
     if math.isinf(value):
         return DNF
-    return int(round(value))
+    return round(value)
 
 
 def best(solves: Sequence[Solve]) -> int | None:
