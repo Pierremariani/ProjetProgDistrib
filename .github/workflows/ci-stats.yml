@@ -77,7 +77,7 @@ jobs:
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
       - name: Construire (et publier sur main)
-        uses: docker/build-push-action@v6
+        uses: docker/build-push-action@v7
         with:
           context: apps/stats-service
           push: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' }}
