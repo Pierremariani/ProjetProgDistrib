@@ -1,0 +1,22 @@
+apiVersion: networking.istio.io/v1
+kind: VirtualService
+metadata:
+  name: cubetimer
+  namespace: cubetimer
+spec:
+  hosts:
+    - "*"
+  gateways:
+    - cubetimer-gateway
+  http:
+    - name: stats
+      match:
+        - uri:
+            prefix: /api/stats
+      rewrite:
+        uri: /stats
+      route:
+        - destination:
+            host: stats-service.cubetimer.svc.cluster.local
+            port:
+              number: 8000
