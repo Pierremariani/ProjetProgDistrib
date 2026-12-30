@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
 # ---------- Étape 1 : compilation ----------
-FROM gradle:8.14-jdk17 AS builder
+FROM gradle:9.9-jdk17 AS builder
 WORKDIR /app
 
 # Dépendances d'abord : cette couche reste en cache tant que build.gradle ne change pas
