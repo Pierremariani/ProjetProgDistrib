@@ -21,6 +21,8 @@ jobs:
         include:
           - context: apps/stats-service
             image: cubetimer-stats
+          - context: apps/solve-service
+            image: cubetimer-solve
     steps:
       - uses: actions/checkout@v4
 
