@@ -23,6 +23,8 @@ jobs:
             image: cubetimer-stats
           - context: apps/solve-service
             image: cubetimer-solve
+          - context: apps/scramble-service
+            image: cubetimer-scramble
     steps:
       - uses: actions/checkout@v4
 
