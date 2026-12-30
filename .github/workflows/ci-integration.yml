@@ -1,0 +1,44 @@
+name: CI - intégration
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: integration-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    name: Services réunis dans Docker Compose
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installer les dépendances de test
+        run: python -m pip install -r tests/integration/requirements.txt
+
+      - name: Démarrer la stack
+        run: docker compose up --build --detach --wait
+
+      - name: Test d'intégration
+        run: python -m pytest -v tests/integration
+
+      - name: Journaux en cas d'échec
+        if: failure()
+        run: docker compose logs
+
+      - name: Arrêter la stack
+        if: always()
+        run: docker compose down --volumes

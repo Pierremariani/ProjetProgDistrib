@@ -8,3 +8,39 @@ updates:
       prefix: "ci"
     labels:
       - "dependencies"
+
+  - package-ecosystem: "pip"
+    directory: "/apps/stats-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(stats)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/stats-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(stats)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "gradle"
+    directory: "/apps/solve-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(solve)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/solve-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(solve)"
+    labels:
+      - "dependencies"
