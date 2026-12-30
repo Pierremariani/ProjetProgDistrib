@@ -13,7 +13,7 @@ COPY src ./src
 RUN gradle bootJar --no-daemon -x test
 
 # ---------- Étape 2 : exécution ----------
-FROM eclipse-temurin:17-jre-jammy
+FROM eclipse-temurin:25-jre-jammy
 
 WORKDIR /app
 
