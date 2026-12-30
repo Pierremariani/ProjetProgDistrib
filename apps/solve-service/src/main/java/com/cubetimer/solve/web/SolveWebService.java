@@ -15,6 +15,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.cubetimer.solve.entity.Session;
 import com.cubetimer.solve.entity.Solve;
 import com.cubetimer.solve.service.SolveService;
+import com.cubetimer.solve.stats.StatsClient;
+import com.cubetimer.solve.stats.StatsResult;
 import com.cubetimer.solve.web.dto.CreateSessionRequest;
 import com.cubetimer.solve.web.dto.CreateSolveRequest;
 import com.cubetimer.solve.web.dto.SessionResponse;
@@ -30,9 +32,11 @@ import jakarta.validation.Valid;
 public class SolveWebService {
 
     private final SolveService solveService;
+    private final StatsClient statsClient;
 
-    public SolveWebService(SolveService solveService) {
+    public SolveWebService(SolveService solveService, StatsClient statsClient) {
         this.solveService = solveService;
+        this.statsClient = statsClient;
     }
 
     @GetMapping("/sessions")
@@ -56,6 +60,11 @@ public class SolveWebService {
     @GetMapping("/sessions/{sessionId}/solves")
     public List<SolveResponse> listSolves(@PathVariable long sessionId) {
         return solveService.listSolves(sessionId).stream().map(SolveResponse::from).toList();
+    }
+
+    @GetMapping("/sessions/{sessionId}/stats")
+    public StatsResult sessionStats(@PathVariable long sessionId) {
+        return statsClient.computeStats(solveService.listSolves(sessionId));
     }
 
     @PostMapping("/sessions/{sessionId}/solves")

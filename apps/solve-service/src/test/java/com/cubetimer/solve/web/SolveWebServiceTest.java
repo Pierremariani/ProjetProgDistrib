@@ -1,5 +1,7 @@
 package com.cubetimer.solve.web;
 
+import static org.mockito.ArgumentMatchers.anyList;
+import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.patch;
@@ -13,10 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 import org.springframework.transaction.annotation.Transactional;
 
+import com.cubetimer.solve.stats.StatsClient;
+import com.cubetimer.solve.stats.StatsResult;
+import com.cubetimer.solve.stats.StatsServiceUnavailableException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
@@ -30,6 +36,9 @@ class SolveWebServiceTest {
 
     @Autowired
     private ObjectMapper objectMapper;
+
+    @MockitoBean
+    private StatsClient statsClient;
 
     private long createSession(String name) throws Exception {
         MvcResult result = mockMvc.perform(post("/sessions")
@@ -136,5 +145,30 @@ class SolveWebServiceTest {
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"timeMs\":1000,\"penalty\":\"+4\"}"))
                 .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void returnsSessionStatsFromStatsService() throws Exception {
+        long sessionId = createSession("3x3");
+        addSolve(sessionId, "{\"timeMs\":10000}");
+        given(statsClient.computeStats(anyList()))
+                .willReturn(new StatsResult(1, 0, 10000, 10000, 10000, null, null, null, null));
+
+        mockMvc.perform(get("/sessions/" + sessionId + "/stats"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.count").value(1))
+                .andExpect(jsonPath("$.best_ms").value(10000))
+                .andExpect(jsonPath("$.ao5_ms").isEmpty());
+    }
+
+    @Test
+    void returns503WhenStatsServiceIsDown() throws Exception {
+        long sessionId = createSession("3x3");
+        given(statsClient.computeStats(anyList()))
+                .willThrow(new StatsServiceUnavailableException("down", null));
+
+        mockMvc.perform(get("/sessions/" + sessionId + "/stats"))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.title").value("Service de statistiques indisponible"));
     }
 }
