@@ -4,3 +4,5 @@ metadata:
   name: cubetimer
   labels:
     app.kubernetes.io/part-of: cubetimer
+    # Istio injecte automatiquement le sidecar Envoy dans chaque pod du namespace
+    istio-injection: enabled
