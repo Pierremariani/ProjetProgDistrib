@@ -44,3 +44,21 @@ updates:
       prefix: "build(solve)"
     labels:
       - "dependencies"
+
+  - package-ecosystem: "pip"
+    directory: "/apps/scramble-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(scramble)"
+    labels:
+      - "dependencies"
+
+  - package-ecosystem: "docker"
+    directory: "/apps/scramble-service"
+    schedule:
+      interval: "weekly"
+    commit-message:
+      prefix: "build(scramble)"
+    labels:
+      - "dependencies"

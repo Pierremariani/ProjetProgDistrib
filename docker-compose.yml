@@ -38,6 +38,27 @@ services:
     networks:
       - cubetimer-network
 
+  scramble-service:
+    build:
+      context: ./apps/scramble-service
+    image: cubetimer-scramble:local
+    ports:
+      - "8001:8001"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - >-
+          import urllib.request;
+          urllib.request.urlopen('http://localhost:8001/health', timeout=2)
+      interval: 3s
+      timeout: 3s
+      retries: 10
+      start_period: 5s
+    networks:
+      - cubetimer-network
+
 networks:
   cubetimer-network:
     driver: bridge
